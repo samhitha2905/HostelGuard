@@ -92,7 +92,7 @@ def submit():
         return redirect("/")
     conn = get_db()
     conn.execute(
-        "INSERT INTO requests (student_name, room, place, reason, out_time, return_time) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO requests (student_name, room, place, reason, out_time, return_time, status) VALUES (?, ?, ?, ?, ?, ?, 'Pending')",
         (
             session["name"],
             session["room"],
