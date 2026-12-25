@@ -13,7 +13,7 @@ def nice_date(value):
     except:
         return value
 def get_db():
-    conn = sqlite3.connect("hostel4.db")
+    conn = sqlite3.connect("hostel5.db")
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -29,7 +29,7 @@ def init_db():
             role TEXT DEFAULT 'student'
         )
     """)
-        c.execute("CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY AUTOINCREMENT, student_id INTEGER, student_name TEXT, room TEXT, place TEXT, out_time TEXT, return_time TEXT, type TEXT, reason TEXT, from_date TEXT, to_date TEXT, status TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY AUTOINCREMENT, student_id INTEGER, student_name TEXT, room TEXT, place TEXT, out_time TEXT, return_time TEXT, type TEXT, reason TEXT, from_date TEXT, to_date TEXT, status TEXT)")
     conn.execute("INSERT OR IGNORE INTO users (name, room, Email, password, role) VALUES (?, ?, ?, ?, ?)", ("Warden", "Office", "warden@gmail.com", generate_password_hash("warden123"), "warden"))
     conn.commit()
     conn.close()
