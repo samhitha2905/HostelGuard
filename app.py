@@ -13,7 +13,7 @@ def nice_date(value):
     except:
         return value
 def get_db():
-    conn = sqlite3.connect("hostel.db")
+    conn = sqlite3.connect("hostel2.db")
     conn.row_factory = sqlite3.Row
     return conn
 
