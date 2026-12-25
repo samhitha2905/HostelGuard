@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gate Pass Request | HostelGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="topbar">
+    <div class="brand">
+        <div class="logo small">HG</div>
+        <span>HostelGuard</span>
+    </div>
+    <div class="nav">
+        <a href="/student" class="active">New Request</a>
+        <a href="/status">My Requests</a>
+        <a href="/logout">Logout</a>
+        <div class="avatar">{{ session.name[0] | upper }}</div>
+    </div>
+</div>
+
+<div class="page">
+    <h1 class="greeting">Hi, {{ session.name | title }} 👋</h1>
+    <p class="greeting-sub">Room {{ session.room }} · Where are you going today?</p>
+
+    <div class="form-card">
+        <form method="POST" action="/submit">
+            <label>Place</label>
+            <input type="text" name="place" placeholder="Where are you going?" required>
+
+            <label>Reason</label>
+            <input type="text" name="reason" placeholder="Why are you going?" required>
+
+            <div class="row">
+                <div>
+                    <label>Out Time</label>
+                    <input type="datetime-local" name="out_time" required>
+                </div>
+                <div>
+                    <label>Return Time</label>
+                    <input type="datetime-local" name="return_time" required>
+                </div>
+            </div>
+
+            <button type="submit">Send Request</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

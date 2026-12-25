@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests | HostelGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="topbar">
+    <div class="brand">
+        <div class="logo small">HG</div>
+        <span>HostelGuard</span>
+    </div>
+    <div class="nav">
+        <a href="/student">New Request</a>
+        <a href="/status" class="active">My Requests</a>
+        <a href="/logout">Logout</a>
+        <div class="avatar">{{ session.name[0] | upper }}</div>
+    </div>
+</div>
+
+<div class="page">
+    <h1 class="greeting">My Requests</h1>
+    <p class="greeting-sub">Your gate pass requests and their status.</p>
+
+    {% if requests %}
+        {% for r in requests %}
+        <div class="form-card request-card">
+            <p class="name">{{ r.place }}
+                {% if r.status == 'Approved' %}
+                    <span class="approved">Approved</span>
+                {% elif r.status == 'Rejected' %}
+                    <span class="rejected">Rejected</span>
+                {% else %}
+                    <span class="pending">Pending</span>
+                {% endif %}
+            </p>
+            <p>Reason: {{ r.reason }}</p>
+            <p>Out: {{ r.out_time | nice_date }}</p>
+            <p>Return: {{ r.return_time | nice_date }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="form-card">
+            <p class="subtitle">No requests yet. <a href="/student">Create your first request</a></p>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

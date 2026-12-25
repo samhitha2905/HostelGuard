@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warden Dashboard | HostelGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="topbar">
+    <div class="brand">
+        <div class="logo small">HG</div>
+        <span>HostelGuard</span>
+    </div>
+    <div class="nav">
+        <a href="/warden" class="active">Pending Requests</a>
+        <a href="/logout">Logout</a>
+        <div class="avatar">{{ session.name[0] | upper }}</div>
+    </div>
+</div>
+
+<div class="page">
+    <h1 class="greeting">Warden Dashboard</h1>
+    <p class="greeting-sub">Review gate pass requests from students.</p>
+
+    {% if requests %}
+        {% for r in requests %}
+        <div class="form-card request-card">
+            <p class="name">{{ r.student_name }} <span class="pending">Pending</span></p>
+            <p>Room {{ r.room }} · Place: {{ r.place }}</p>
+            <p>Reason: {{ r.reason }}</p>
+            <p>Out: {{ r.out_time | nice_date }}</p>
+            <p>Return: {{ r.return_time | nice_date }}</p>
+            <div class="actions">
+                <form method="POST" action="/approve/{{ r.id }}">
+                    <button class="approve-btn" type="submit">Approve</button>
+                </form>
+                <form method="POST" action="/reject/{{ r.id }}">
+                    <button class="reject-btn" type="submit">Reject</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="form-card">
+            <p class="subtitle">No pending requests. Student requests will appear here.</p>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
